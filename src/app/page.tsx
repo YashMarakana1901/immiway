@@ -187,13 +187,13 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Hero */}
-      <section className="relative overflow-hidden bg-navy text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-navy via-[#0F355C] to-teal-dark text-white">
         <div
-          className="pointer-events-none absolute inset-0 opacity-20"
+          className="pointer-events-none absolute inset-0 opacity-35"
           aria-hidden="true"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 80% 20%, #13807A 0%, transparent 45%), radial-gradient(circle at 15% 85%, #F2A93B 0%, transparent 35%)",
+              "radial-gradient(circle at 82% 18%, rgba(19, 128, 122, 0.75) 0%, transparent 48%), radial-gradient(circle at 12% 88%, rgba(242, 169, 59, 0.4) 0%, transparent 38%)",
           }}
         />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
@@ -478,8 +478,16 @@ export default function HomePage() {
       </section>
 
       {/* 6. Journey in 4 steps */}
-      <section className="bg-navy py-16 text-white sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-gradient-to-br from-navy via-[#0E3156] to-[#0B2545] py-16 text-white sm:py-24">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-25"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 15% 20%, rgba(19, 128, 122, 0.6) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(242, 169, 59, 0.25) 0%, transparent 40%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionSection>
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
@@ -619,7 +627,7 @@ export default function HomePage() {
       </section>
 
       {/* 9. Call-to-action banner */}
-      <section className="bg-teal py-14 text-white sm:py-16">
+      <section className="bg-gradient-to-r from-navy via-teal-dark to-teal py-14 text-white sm:py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div className="max-w-2xl">
             <h2 className="font-heading text-2xl font-bold tracking-tight text-white sm:text-3xl">

@@ -17,16 +17,16 @@ export default function Logo({ variant = "dark", className = "" }: LogoProps) {
     >
       <span
         className={`inline-flex items-center overflow-hidden rounded-xl transition-transform duration-200 hover:scale-[1.02] ${
-          isLight ? "bg-white px-2.5 py-1 shadow-xs" : ""
+          isLight ? "bg-white px-3 py-1.5 shadow-xs" : ""
         }`}
       >
         <Image
           src="/images/immi-way-logo.jpg"
           alt="Immi Way Migration Services"
-          width={180}
-          height={64}
+          width={260}
+          height={96}
           priority
-          className="h-11 w-auto object-contain sm:h-12"
+          className="h-14 w-auto object-contain sm:h-16"
         />
       </span>
     </Link>
