@@ -53,3 +53,40 @@ h6 {
   outline: 2px solid #13807a;
   outline-offset: 2px;
 }
+
+/* Glassmorphism & Neumorphism UI utilities */
+.glass-dark {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 36px rgba(5, 18, 36, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 30px rgba(11, 37, 69, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.neu-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f1f5fa 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 10px 10px 24px rgba(11, 37, 69, 0.08),
+    -8px -8px 20px rgba(255, 255, 255, 0.95);
+}
+
+.neu-inset {
+  background: #eff4f9;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 3px 3px 7px rgba(11, 37, 69, 0.08),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+}

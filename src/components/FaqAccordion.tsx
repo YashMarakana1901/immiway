@@ -25,7 +25,7 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
         return (
           <div
             key={item.question}
-            className="rounded-2xl border border-slate-200 bg-white shadow-xs transition-colors"
+            className="neu-card rounded-2xl transition-colors"
           >
             <button
               id={buttonId}

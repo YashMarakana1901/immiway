@@ -76,7 +76,7 @@ export default function EnquiryForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+      className="neu-card space-y-5 rounded-2xl p-6 sm:p-8"
     >
       {/* Honeypot field */}
       <div className="hidden" aria-hidden="true">

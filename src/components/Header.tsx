@@ -80,7 +80,7 @@ export default function Header() {
       {/* Main sticky navigation */}
       <nav
         aria-label="Primary navigation"
-        className="bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs"
+        className="bg-white/80 backdrop-blur-xl border-b border-white/70 shadow-[0_4px_24px_rgba(11,37,69,0.06)]"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
           <Logo variant="dark" />
@@ -125,7 +125,7 @@ export default function Header() {
                     {/* Mega Menu Panel */}
                     {megaOpen && (
                       <div className="absolute left-1/2 top-full z-50 w-[min(92vw,56rem)] -translate-x-1/2 pt-2">
-                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+                        <div className="glass-light rounded-2xl p-6 shadow-2xl">
                           <div className="grid grid-cols-2 gap-6 xl:grid-cols-4">
                             {siteConfig.visaMegaMenu.map((category) => (
                               <div key={category.title} className="space-y-2.5">
