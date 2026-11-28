@@ -134,7 +134,7 @@ export const siteConfig = {
           href: "/services/partner-visa-309-100",
         },
         {
-          label: "Parent & Child Visas",
+          label: "Parent Visas",
           href: "/services/parent-visas",
         },
         {
@@ -147,7 +147,7 @@ export const siteConfig = {
           href: "/services/visitor-visa-600",
         },
         {
-          label: "ART Appeals & NOICC",
+          label: "ART Appeals",
           href: "/services/art-appeals",
         },
         {
