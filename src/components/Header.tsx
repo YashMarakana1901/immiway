@@ -18,6 +18,7 @@ import {
   HeartHandshake,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { buttonVariants } from "@/components/ui/button";
 import Logo from "./Logo";
 
 const categoryIcons = [Compass, Building2, GraduationCap, HeartHandshake];
@@ -25,6 +26,7 @@ const categoryIcons = [Compass, Building2, GraduationCap, HeartHandshake];
 export default function Header() {
   const pathname = usePathname();
   const [megaOpen, setMegaOpen] = useState(false);
+  const [activeCategoryIdx, setActiveCategoryIdx] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [openMobileCategory, setOpenMobileCategory] = useState<string | null>(
@@ -83,12 +85,13 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main sticky navigation */}
-      <nav
-        aria-label="Primary navigation"
-        className="bg-white/80 backdrop-blur-xl border-b border-white/70 shadow-[0_4px_24px_rgba(11,37,69,0.06)]"
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
+      {/* Floating glass navigation */}
+      <div className="px-3 pt-2.5 sm:px-6 lg:px-8">
+        <nav
+          aria-label="Primary navigation"
+          className="glass-nav mx-auto max-w-7xl rounded-2xl"
+        >
+          <div className="flex items-center justify-between px-4 py-2 sm:px-5">
           <Logo variant="dark" />
 
           {/* Desktop links */}
@@ -128,85 +131,148 @@ export default function Header() {
                       />
                     </button>
 
-                    {/* Mega Menu Panel */}
+                    {/* Unique Split-Panel Dropdown anchored directly below Visa Services */}
                     {megaOpen && (
-                      <div className="fixed left-1/2 top-[6.75rem] z-50 w-[min(94vw,68rem)] -translate-x-1/2 pt-2">
-                        <div className="rounded-3xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_24px_60px_rgba(11,37,69,0.18)] backdrop-blur-2xl">
-                          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                            {siteConfig.visaMegaMenu.map((category, idx) => {
-                              const CatIcon = categoryIcons[idx] ?? Compass;
-                              return (
-                                <div
-                                  key={category.title}
-                                  className="flex flex-col rounded-2xl border border-slate-200/80 bg-slate-50/85 p-4"
-                                >
-                                  <Link
-                                    href={category.href}
-                                    onClick={() => setMegaOpen(false)}
-                                    className="group flex items-center gap-2.5"
-                                  >
-                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy text-gold shadow-xs group-hover:bg-teal group-hover:text-white transition-colors">
-                                      <CatIcon
-                                        className="h-4 w-4"
-                                        aria-hidden="true"
-                                      />
-                                    </span>
-                                    <span className="font-heading text-sm font-bold text-navy group-hover:text-teal transition-colors">
-                                      {category.title}
-                                    </span>
-                                  </Link>
-                                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                                    {category.description}
-                                  </p>
-                                  <ul className="mt-3 space-y-1 border-t border-slate-200/70 pt-2.5">
-                                    {category.items.map((item) => (
-                                      <li key={item.href}>
-                                        <Link
-                                          href={item.href}
-                                          onClick={() => setMegaOpen(false)}
-                                          className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-ink hover:bg-white hover:text-teal hover:shadow-xs transition-all"
-                                        >
-                                          <span className="truncate">
-                                            {item.label}
+                      <div className="absolute left-1/2 top-full z-50 w-[min(92vw,46rem)] -translate-x-1/2 pt-2">
+                        <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_24px_60px_rgba(11,37,69,0.2)]">
+                          <div className="grid grid-cols-12">
+                            {/* Left Category Rail */}
+                            <div className="col-span-5 bg-gradient-to-b from-navy via-[#0F355C] to-teal-dark p-4 text-white">
+                              <p className="px-2.5 pb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
+                                Visa Pathways
+                              </p>
+                              <ul className="space-y-1">
+                                {siteConfig.visaMegaMenu.map((category, idx) => {
+                                  const CatIcon = categoryIcons[idx] ?? Compass;
+                                  const isSelected = activeCategoryIdx === idx;
+                                  return (
+                                    <li key={category.title}>
+                                      <button
+                                        type="button"
+                                        onMouseEnter={() => setActiveCategoryIdx(idx)}
+                                        onFocus={() => setActiveCategoryIdx(idx)}
+                                        onClick={() => setActiveCategoryIdx(idx)}
+                                        className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-all ${
+                                          isSelected
+                                            ? "bg-white/15 text-white shadow-xs ring-1 ring-white/25"
+                                            : "text-slate-200 hover:bg-white/10 hover:text-white"
+                                        }`}
+                                      >
+                                        <span className="flex items-center gap-2.5 min-w-0">
+                                          <span
+                                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                                              isSelected
+                                                ? "bg-gold text-navy"
+                                                : "bg-white/10 text-gold"
+                                            }`}
+                                          >
+                                            <CatIcon
+                                              className="h-3.5 w-3.5"
+                                              aria-hidden="true"
+                                            />
                                           </span>
-                                          {item.subclass && (
-                                            <span className="shrink-0 rounded-md bg-navy/10 px-1.5 py-0.5 text-[11px] font-bold text-navy">
-                                              {item.subclass}
-                                            </span>
-                                          )}
-                                        </Link>
-                                      </li>
-                                    ))}
-                                  </ul>
+                                          <span className="truncate">
+                                            {category.title}
+                                          </span>
+                                        </span>
+                                        <ArrowRight
+                                          className={`h-3.5 w-3.5 shrink-0 transition-transform ${
+                                            isSelected
+                                              ? "translate-x-0.5 text-gold"
+                                              : "opacity-40"
+                                          }`}
+                                          aria-hidden="true"
+                                        />
+                                      </button>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+
+                              <div className="mt-4 border-t border-white/15 pt-3 px-2">
+                                <div className="flex items-center gap-1.5 text-[11px] text-slate-200">
+                                  <ShieldCheck
+                                    className="h-3.5 w-3.5 shrink-0 text-gold"
+                                    aria-hidden="true"
+                                  />
+                                  <span>MARN {siteConfig.agent.marn}</span>
                                 </div>
-                              );
-                            })}
-                          </div>
-                          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-navy to-teal-dark px-5 py-3 text-white">
-                            <div className="flex items-center gap-2 text-xs font-medium text-slate-100">
-                              <ShieldCheck
-                                className="h-4 w-4 text-gold shrink-0"
-                                aria-hidden="true"
-                              />
-                              <span>
-                                {siteConfig.agent.role}{" "}
-                                <strong className="text-white">
-                                  {siteConfig.agent.name}
-                                </strong>{" "}
-                                (MARN {siteConfig.agent.marn})
-                              </span>
+                              </div>
                             </div>
-                            <Link
-                              href="/services"
-                              onClick={() => setMegaOpen(false)}
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-gold px-3.5 py-1.5 text-xs font-bold text-navy hover:bg-gold-hover transition-colors"
-                            >
-                              <span>View all visa services</span>
-                              <ArrowRight
-                                className="h-3.5 w-3.5"
-                                aria-hidden="true"
-                              />
-                            </Link>
+
+                            {/* Right Visa Links Panel */}
+                            <div className="col-span-7 flex flex-col justify-between bg-slate-50/70 p-5">
+                              {(() => {
+                                const activeCat =
+                                  siteConfig.visaMegaMenu[activeCategoryIdx] ??
+                                  siteConfig.visaMegaMenu[0];
+                                return (
+                                  <div>
+                                    <div className="flex items-start justify-between gap-3 border-b border-slate-200/80 pb-3">
+                                      <div>
+                                        <Link
+                                          href={activeCat.href}
+                                          onClick={() => setMegaOpen(false)}
+                                          className="font-heading text-base font-bold text-navy hover:text-teal transition-colors"
+                                        >
+                                          {activeCat.title}
+                                        </Link>
+                                        <p className="mt-0.5 text-xs text-slate-600">
+                                          {activeCat.description}
+                                        </p>
+                                      </div>
+                                    </div>
+
+                                    <ul className="mt-3 grid grid-cols-1 gap-1.5">
+                                      {activeCat.items.map((item) => (
+                                        <li key={item.href}>
+                                          <Link
+                                            href={item.href}
+                                            onClick={() => setMegaOpen(false)}
+                                            className="group flex items-center justify-between gap-2 rounded-xl border border-transparent bg-white px-3 py-2 text-xs font-semibold text-ink shadow-[0_1px_2px_rgba(11,37,69,0.04)] hover:border-teal/30 hover:text-teal hover:shadow-xs transition-all"
+                                          >
+                                            <span className="truncate">
+                                              {item.label}
+                                            </span>
+                                            {item.subclass ? (
+                                              <span className="shrink-0 rounded-md bg-navy/8 px-2 py-0.5 text-[11px] font-bold text-navy group-hover:bg-teal/10 group-hover:text-teal">
+                                                {item.subclass}
+                                              </span>
+                                            ) : (
+                                              <ArrowRight
+                                                className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-teal"
+                                                aria-hidden="true"
+                                              />
+                                            )}
+                                          </Link>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                );
+                              })()}
+
+                              <div className="mt-4 flex items-center justify-between border-t border-slate-200/80 pt-3">
+                                <Link
+                                  href="/services"
+                                  onClick={() => setMegaOpen(false)}
+                                  className="inline-flex items-center gap-1.5 text-xs font-bold text-teal hover:text-teal-dark"
+                                >
+                                  <span>Explore all visa services</span>
+                                  <ArrowRight
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </Link>
+                                <Link
+                                  href="/contact#enquiry"
+                                  onClick={() => setMegaOpen(false)}
+                                  className="rounded-lg bg-gold px-3 py-1.5 text-[11px] font-bold text-navy hover:bg-gold-hover transition-colors"
+                                >
+                                  Book Consultation
+                                </Link>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -235,7 +301,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               href="/contact#enquiry"
-              className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gold px-4 py-2.5 text-sm font-bold text-navy shadow-xs hover:bg-gold-hover transition-colors"
+              className={`hidden sm:inline-flex ${buttonVariants({ variant: "default" })}`}
             >
               <span>Book Consultation</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -363,7 +429,7 @@ export default function Header() {
                 <Link
                   href="/contact#enquiry"
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-4 py-3 text-sm font-bold text-navy shadow-xs hover:bg-gold-hover"
+                  className={`w-full ${buttonVariants({ variant: "default", size: "lg" })}`}
                 >
                   <span>Book Consultation</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -372,7 +438,8 @@ export default function Header() {
             </div>
           </div>
         )}
-      </nav>
+        </nav>
+      </div>
     </header>
   );
 }

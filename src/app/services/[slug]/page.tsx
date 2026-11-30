@@ -106,7 +106,7 @@ export default async function VisaServiceDetailPage({
       <section className="py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* Left Content */}
-          <div className="space-y-10 lg:col-span-8">
+          <div className="min-w-0 space-y-10 lg:col-span-8">
             {/* Overview */}
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
               <h2 className="font-heading text-2xl font-bold text-navy">
@@ -230,7 +230,7 @@ export default async function VisaServiceDetailPage({
           </div>
 
           {/* Sticky Sidebar */}
-          <aside className="lg:col-span-4">
+          <aside className="min-w-0 lg:col-span-4">
             <div className="sticky top-28 space-y-6">
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="inline-flex items-center gap-2 rounded-full bg-teal/10 px-3 py-1 text-xs font-semibold text-teal">

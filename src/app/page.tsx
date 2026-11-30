@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ShieldCheck,
   ArrowRight,
-  Briefcase,
   Building2,
   GraduationCap,
   HeartHandshake,
@@ -15,89 +14,50 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Plane,
-  Scale,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { AuroraBackground } from "@/components/ui/aurora-background";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import MotionSection from "@/components/MotionSection";
+import MigrationOrbitHub from "@/components/MigrationOrbitHub";
+import InteractiveVisaShowcase from "@/components/InteractiveVisaShowcase";
+import JourneyRoadmap from "@/components/JourneyRoadmap";
 import FaqAccordion, { type FaqItem } from "@/components/FaqAccordion";
 import EnquiryForm from "@/components/EnquiryForm";
 
 const quickLinks = [
   {
     title: "Skilled Migration",
+    subclasses: "189 · 190 · 491 · 191",
     description: "Points-tested and regional skilled visa pathways.",
     href: "/services#skilled",
+    accent: "from-teal to-navy",
     icon: Compass,
   },
   {
     title: "Employer Sponsored",
+    subclasses: "482 · 186 · 494 · 407",
     description: "Work visas backed by an approved Australian business.",
     href: "/services#employer-sponsored",
+    accent: "from-navy to-teal-dark",
     icon: Building2,
   },
   {
     title: "Student & Graduate",
+    subclasses: "500 · 485",
     description: "Study in Australia and post-study work options.",
     href: "/services#student-graduate",
+    accent: "from-gold to-teal",
     icon: GraduationCap,
   },
   {
     title: "Family Visas",
+    subclasses: "Partner · Parent · Child",
     description: "Partner, Parent, and Child pathways to reunite in Australia.",
     href: "/services#family",
+    accent: "from-teal-dark to-gold",
     icon: HeartHandshake,
-  },
-];
-
-const featuredVisaCards = [
-  {
-    subclass: "Subclass 189 / 190 / 491",
-    title: "General Skilled Migration",
-    description:
-      "Independent, state-nominated, and regional skilled pathways for qualified professionals and tradespeople.",
-    href: "/services#skilled",
-    icon: Compass,
-  },
-  {
-    subclass: "Subclass 482 / 186 / 494",
-    title: "Employer Sponsored Visas",
-    description:
-      "Skills in Demand (482), Employer Nomination Scheme (186), and regional employer pathways.",
-    href: "/services#employer-sponsored",
-    icon: Briefcase,
-  },
-  {
-    subclass: "Subclass 500 & 485",
-    title: "Student & Temporary Graduate",
-    description:
-      "Support for international students and recent Australian graduates planning their next steps.",
-    href: "/services#student-graduate",
-    icon: GraduationCap,
-  },
-  {
-    subclass: "Subclass 820/801 & 309/100",
-    title: "Partner, Parent & Child Visas",
-    description:
-      "Structured guidance for onshore and offshore family migration applications and evidence preparation.",
-    href: "/services#family",
-    icon: HeartHandshake,
-  },
-  {
-    subclass: "Subclass 600",
-    title: "Visitor Visa",
-    description:
-      "Tourist, family-sponsored, and business visitor streams for short stays in Australia.",
-    href: "/services/visitor-visa-600",
-    icon: Plane,
-  },
-  {
-    subclass: "ART & NOICC",
-    title: "Appeals & Notices",
-    description:
-      "Assistance with Administrative Review Tribunal (ART) matters and responses to cancellation notices.",
-    href: "/services/art-appeals",
-    icon: Scale,
   },
 ];
 
@@ -186,26 +146,21 @@ const homeFaqs: FaqItem[] = [
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-navy via-[#0F355C] to-teal-dark text-white">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-35"
-          aria-hidden="true"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 82% 18%, rgba(19, 128, 122, 0.75) 0%, transparent 48%), radial-gradient(circle at 12% 88%, rgba(242, 169, 59, 0.4) 0%, transparent 38%)",
-          }}
-        />
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
+      {/* 1. Hero with Aurora Background */}
+      <AuroraBackground className="pb-12 sm:pb-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-gold">
+            <Badge
+              variant="glass"
+              className="rounded-3xl px-4 py-1.5 text-xs sm:text-sm"
+            >
               <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
                 {siteConfig.agent.role}, MARN {siteConfig.agent.marn}
               </span>
-            </div>
+            </Badge>
 
-            <h1 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+            <h1 className="font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
               Your Way to Australia, Made Clear
             </h1>
 
@@ -215,95 +170,75 @@ export default function HomePage() {
               plain English by Registered Migration Agent Sandip Patel.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
               <Link
                 href="/contact#enquiry"
-                className="inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-bold text-navy shadow-sm hover:bg-gold-hover transition-colors"
+                className={buttonVariants({
+                  variant: "default",
+                  size: "lg",
+                  className: "w-full sm:w-auto",
+                })}
               >
                 <span>Book Consultation</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
+                className={buttonVariants({
+                  variant: "glass",
+                  size: "lg",
+                  className: "w-full sm:w-auto",
+                })}
               >
                 <span>Explore Visas</span>
               </Link>
             </div>
           </div>
 
-          {/* Original pathway visual card */}
-          <div className="lg:col-span-5">
-            <div className="glass-dark rounded-3xl p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
-                Migration Support
-              </p>
-              <h2 className="mt-2 font-heading text-xl font-bold text-white">
-                Structured Guidance Across Key Visa Pathways
-              </h2>
-              <ul className="mt-5 space-y-3 text-sm text-slate-100">
-                <li className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-2.5 border border-white/15 backdrop-blur-xs">
-                  <span>Skilled Migration</span>
-                  <span className="rounded-md bg-teal/50 px-2 py-0.5 text-xs font-semibold text-white">
-                    189 · 190 · 491 · 191
-                  </span>
-                </li>
-                <li className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-2.5 border border-white/15 backdrop-blur-xs">
-                  <span>Employer Sponsored</span>
-                  <span className="rounded-md bg-teal/50 px-2 py-0.5 text-xs font-semibold text-white">
-                    482 · 186 · 494 · 407
-                  </span>
-                </li>
-                <li className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-2.5 border border-white/15 backdrop-blur-xs">
-                  <span>Student &amp; Graduate</span>
-                  <span className="rounded-md bg-teal/50 px-2 py-0.5 text-xs font-semibold text-white">
-                    500 · 485
-                  </span>
-                </li>
-                <li className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-2.5 border border-white/15 backdrop-blur-xs">
-                  <span>Family &amp; Appeals</span>
-                  <span className="rounded-md bg-teal/50 px-2 py-0.5 text-xs font-semibold text-white">
-                    Partner · Parent · ART
-                  </span>
-                </li>
-              </ul>
-              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-slate-300">
-                <span>Heathwood QLD · Australia-wide &amp; Offshore</span>
-                <a
-                  href={siteConfig.agent.omaraRegisterUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-gold hover:underline"
-                >
-                  Verify MARN
-                </a>
-              </div>
-            </div>
+          {/* Animated Orbital Pathway Hub */}
+          <div className="lg:col-span-5 min-w-0">
+            <MigrationOrbitHub />
           </div>
         </div>
-      </section>
+      </AuroraBackground>
 
       {/* 2. Quick links */}
-      <section className="relative z-10 -mt-8 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="relative z-10 -mt-10 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {quickLinks.map((item) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.title}
                 href={item.href}
-                className="glass-light group flex items-start gap-4 rounded-2xl p-5 hover:-translate-y-0.5 hover:border-teal/40 hover:shadow-xl transition-all"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_14px_34px_rgba(11,37,69,0.09)] transition-all duration-200 hover:-translate-y-1 hover:border-teal/40 hover:shadow-[0_20px_42px_rgba(19,128,122,0.16)]"
               >
-                <span className="neu-inset flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-teal group-hover:bg-teal group-hover:text-white transition-colors">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
+                <div
+                  className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${item.accent}`}
+                  aria-hidden="true"
+                />
                 <div>
-                  <h2 className="font-heading text-base font-bold text-navy group-hover:text-teal transition-colors">
+                  <div className="mt-1 flex items-center justify-between gap-2">
+                    <span className="neu-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-teal transition-colors group-hover:text-navy">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="rounded-full bg-navy/8 px-3 py-1 text-[11px] font-bold text-navy">
+                      {item.subclasses}
+                    </span>
+                  </div>
+                  <h2 className="mt-5 font-heading text-lg font-bold text-navy group-hover:text-teal transition-colors">
                     {item.title}
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {item.description}
                   </p>
+                </div>
+                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs font-bold text-teal">
+                  <span>Explore pathways</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </div>
               </Link>
             );
@@ -369,69 +304,42 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Visa service cards with subclass labels */}
-      <section className="bg-white py-16 sm:py-24 border-y border-slate-200/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 4. Visa service cards with interactive category tabs */}
+      <section className="relative overflow-hidden bg-white py-16 sm:py-24 border-y border-slate-200/80">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-40"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 10% 20%, rgba(19, 128, 122, 0.08) 0%, transparent 45%), radial-gradient(circle at 90% 80%, rgba(242, 169, 59, 0.1) 0%, transparent 45%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionSection>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">
-                  Visa Services
-                </p>
-                <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-                  Australian Visa Pathways We Assist With
-                </h2>
-                <p className="mt-3 text-base text-slate-600">
-                  Explore general information on key Australian visa subclasses
-                  and review matters.
-                </p>
-              </div>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:text-teal-dark"
-              >
-                <span>View all visa services</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">
+                What We Provide
+              </p>
+              <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+                Australian Visa Pathways We Assist With
+              </h2>
+              <p className="mt-3 text-base text-slate-600">
+                Select a migration category below to explore visa subclasses and
+                general requirements.
+              </p>
             </div>
           </MotionSection>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featuredVisaCards.map((card, idx) => {
-              const Icon = card.icon;
-              return (
-                <MotionSection key={card.title} delay={idx * 0.05}>
-                  <Link
-                    href={card.href}
-                    className="neu-card group flex h-full flex-col justify-between rounded-2xl p-6 hover:-translate-y-1 hover:border-teal/40 transition-all"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="neu-inset inline-flex rounded-lg px-2.5 py-1 text-xs font-bold text-navy">
-                          {card.subclass}
-                        </span>
-                        <span className="neu-inset flex h-10 w-10 items-center justify-center rounded-xl text-teal group-hover:bg-teal group-hover:text-white transition-colors">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                      </div>
-                      <h3 className="mt-4 font-heading text-xl font-bold text-navy group-hover:text-teal transition-colors">
-                        {card.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                        {card.description}
-                      </p>
-                    </div>
-                    <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-teal">
-                      <span>Learn more</span>
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </Link>
-                </MotionSection>
-              );
-            })}
+          <InteractiveVisaShowcase />
+
+          <div className="mt-10 text-center">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 rounded-xl border border-navy/20 bg-surface px-5 py-3 text-sm font-bold text-navy hover:border-teal hover:text-teal transition-colors"
+            >
+              <span>View all visa services</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -487,7 +395,7 @@ export default function HomePage() {
               "radial-gradient(circle at 15% 20%, rgba(19, 128, 122, 0.6) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(242, 169, 59, 0.25) 0%, transparent 40%)",
           }}
         />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative">
           <MotionSection>
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
@@ -503,23 +411,7 @@ export default function HomePage() {
             </div>
           </MotionSection>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {journeySteps.map((item, idx) => (
-              <MotionSection key={item.step} delay={idx * 0.06}>
-                <div className="glass-dark relative h-full rounded-2xl p-6">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold font-heading text-sm font-bold text-navy">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-5 font-heading text-lg font-bold text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                    {item.description}
-                  </p>
-                </div>
-              </MotionSection>
-            ))}
-          </div>
+          <JourneyRoadmap steps={journeySteps} />
         </div>
       </section>
 
@@ -638,10 +530,10 @@ export default function HomePage() {
               {siteConfig.agent.marn}) for clear, tailored migration guidance.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex w-full md:w-auto flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
             <Link
               href="/contact#enquiry"
-              className="inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-bold text-navy shadow-sm hover:bg-gold-hover transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-bold text-navy shadow-sm hover:bg-gold-hover transition-colors"
             >
               <span>Book Consultation</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -650,7 +542,7 @@ export default function HomePage() {
               href={siteConfig.contact.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>WhatsApp</span>
