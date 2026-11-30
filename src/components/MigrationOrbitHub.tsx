@@ -15,7 +15,7 @@ const orbitNodes = [
     sub: "189 · 190 · 491",
     href: "/services#skilled",
     icon: Compass,
-    position: "top-2 left-2 sm:top-4 sm:left-4",
+    position: "top-2 left-1 sm:top-3 sm:left-3",
     delay: 0,
   },
   {
@@ -23,7 +23,7 @@ const orbitNodes = [
     sub: "482 · 186 · 494",
     href: "/services#employer-sponsored",
     icon: Building2,
-    position: "top-2 right-2 sm:top-4 sm:right-4",
+    position: "top-2 right-1 sm:top-3 sm:right-3",
     delay: 0.4,
   },
   {
@@ -31,7 +31,7 @@ const orbitNodes = [
     sub: "500 · 485",
     href: "/services#student-graduate",
     icon: GraduationCap,
-    position: "bottom-3 left-2 sm:bottom-4 sm:left-4",
+    position: "bottom-2 left-1 sm:bottom-3 sm:left-3",
     delay: 0.8,
   },
   {
@@ -39,7 +39,7 @@ const orbitNodes = [
     sub: "Occupation Review",
     href: "/skills-assessment",
     icon: ClipboardCheck,
-    position: "bottom-3 right-2 sm:bottom-4 sm:right-4",
+    position: "bottom-2 right-1 sm:bottom-3 sm:right-3",
     delay: 1.2,
   },
 ];
@@ -48,66 +48,109 @@ export default function MigrationOrbitHub() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="glass-dark relative mx-auto flex w-full max-w-[460px] flex-col items-center justify-between overflow-hidden rounded-3xl p-4 sm:p-6">
-      {/* Ambient soft glow */}
+    <div className="glass-dark relative mx-auto flex w-full max-w-[480px] flex-col items-center justify-center overflow-hidden rounded-3xl p-4 sm:p-6">
+      {/* Ambient dual-tone glow */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-45"
+        className="pointer-events-none absolute inset-0 opacity-50"
         aria-hidden="true"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 50% 42%, rgba(19, 128, 122, 0.55) 0%, transparent 62%)",
+            "radial-gradient(circle at 50% 50%, rgba(19, 128, 122, 0.55) 0%, transparent 60%), radial-gradient(circle at 80% 20%, rgba(242, 169, 59, 0.25) 0%, transparent 45%)",
         }}
       />
 
       {/* Orbital Canvas */}
-      <div className="relative flex h-[310px] w-full items-center justify-center sm:h-[340px]">
-        {/* Outer rotating dashed ring */}
+      <div className="relative flex h-[330px] w-full items-center justify-center sm:h-[380px]">
+        {/* Static diagonal connector beams */}
+        <svg
+          viewBox="0 0 400 320"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
+          aria-hidden="true"
+        >
+          <line
+            x1="80"
+            y1="55"
+            x2="320"
+            y2="265"
+            stroke="rgba(255,255,255,0.45)"
+            strokeWidth="1"
+            strokeDasharray="4 5"
+          />
+          <line
+            x1="320"
+            y1="55"
+            x2="80"
+            y2="265"
+            stroke="rgba(242,169,59,0.55)"
+            strokeWidth="1"
+            strokeDasharray="4 5"
+          />
+        </svg>
+
+        {/* Outer rotating dashed ring with orbiting gold dot */}
         <motion.svg
-          viewBox="0 0 260 260"
-          className="pointer-events-none absolute h-52 w-52 sm:h-60 sm:w-60"
+          viewBox="0 0 280 280"
+          className="pointer-events-none absolute h-56 w-56 sm:h-68 sm:w-68"
           aria-hidden="true"
           animate={prefersReducedMotion ? undefined : { rotate: 360 }}
           transition={
             prefersReducedMotion
               ? undefined
-              : { duration: 40, repeat: Infinity, ease: "linear" }
+              : { duration: 36, repeat: Infinity, ease: "linear" }
           }
         >
           <circle
-            cx="130"
-            cy="130"
-            r="118"
+            cx="140"
+            cy="140"
+            r="128"
             fill="none"
-            stroke="rgba(242, 169, 59, 0.45)"
-            strokeWidth="1.75"
+            stroke="rgba(242, 169, 59, 0.48)"
+            strokeWidth="1.5"
             strokeDasharray="7 7"
           />
+          <circle cx="140" cy="12" r="4.5" fill="#F2A93B" />
+          <circle cx="140" cy="268" r="3.5" fill="#13807A" />
+        </motion.svg>
+
+        {/* Inner counter-rotating ring */}
+        <motion.svg
+          viewBox="0 0 220 220"
+          className="pointer-events-none absolute h-44 w-44 sm:h-52 sm:w-52"
+          aria-hidden="true"
+          animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+          transition={
+            prefersReducedMotion
+              ? undefined
+              : { duration: 28, repeat: Infinity, ease: "linear" }
+          }
+        >
           <circle
-            cx="130"
-            cy="130"
-            r="92"
+            cx="110"
+            cy="110"
+            r="98"
             fill="none"
-            stroke="rgba(255, 255, 255, 0.22)"
+            stroke="rgba(255, 255, 255, 0.25)"
             strokeWidth="1.25"
             strokeDasharray="4 6"
           />
+          <circle cx="208" cy="110" r="3.5" fill="#FFFFFF" />
         </motion.svg>
 
         {/* Central Immi Way Medallion */}
         <motion.div
           animate={
-            prefersReducedMotion ? undefined : { scale: [1, 1.03, 1] }
+            prefersReducedMotion ? undefined : { scale: [1, 1.04, 1] }
           }
           transition={
             prefersReducedMotion
               ? undefined
               : { duration: 4.5, repeat: Infinity, ease: "easeInOut" }
           }
-          className="relative z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full border border-white/30 bg-gradient-to-br from-teal/90 via-navy to-navy-light p-3 text-center shadow-[0_12px_36px_rgba(11,37,69,0.55)] sm:h-32 sm:w-32"
+          className="relative z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full border border-white/35 bg-gradient-to-br from-teal via-navy to-navy-light p-3 text-center shadow-[0_14px_40px_rgba(11,37,69,0.6)] ring-4 ring-gold/25 sm:h-34 sm:w-34"
         >
           <svg
-            width="34"
-            height="34"
+            width="36"
+            height="36"
             viewBox="0 0 24 24"
             fill="none"
             aria-hidden="true"
@@ -144,9 +187,7 @@ export default function MigrationOrbitHub() {
               key={node.label}
               className={`absolute z-20 ${node.position}`}
               animate={
-                prefersReducedMotion
-                  ? undefined
-                  : { y: [0, -5, 0] }
+                prefersReducedMotion ? undefined : { y: [0, -5, 0] }
               }
               transition={
                 prefersReducedMotion
@@ -161,16 +202,16 @@ export default function MigrationOrbitHub() {
             >
               <Link
                 href={node.href}
-                className="group flex items-center gap-2 rounded-2xl border border-white/25 bg-white/95 px-2.5 py-2 shadow-lg backdrop-blur-md hover:scale-105 hover:border-gold transition-transform sm:gap-2.5 sm:px-3.5 sm:py-2.5"
+                className="group flex items-center gap-2 rounded-2xl border border-white/40 bg-white/95 px-2.5 py-2 shadow-[0_10px_24px_rgba(11,37,69,0.22)] backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:shadow-[0_12px_28px_rgba(242,169,59,0.28)] sm:gap-2.5 sm:px-3.5 sm:py-2.5"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-navy text-gold group-hover:bg-teal group-hover:text-white transition-colors sm:h-9 sm:w-9">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-navy text-gold transition-colors group-hover:bg-teal group-hover:text-white sm:h-9 sm:w-9">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 leading-tight">
                   <span className="block font-heading text-[11px] font-bold text-navy sm:text-xs">
                     {node.label}
                   </span>
-                  <span className="block text-[10px] font-medium text-teal">
+                  <span className="block text-[10px] font-semibold text-teal">
                     {node.sub}
                   </span>
                 </span>
@@ -178,9 +219,7 @@ export default function MigrationOrbitHub() {
             </motion.div>
           );
         })}
-
       </div>
     </div>
   );
 }
-

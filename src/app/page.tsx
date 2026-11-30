@@ -344,9 +344,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Why choose us */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 5. Why choose us (Circular Photo Hub + Alternating Editorial Showcases) */}
+      <section className="relative overflow-hidden py-16 sm:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-45"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 50% 28%, rgba(242, 169, 59, 0.14) 0%, transparent 45%), radial-gradient(circle at 15% 75%, rgba(19, 128, 122, 0.1) 0%, transparent 45%)",
+          }}
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionSection>
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">
@@ -362,25 +371,181 @@ export default function HomePage() {
             </div>
           </MotionSection>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {whyChooseUs.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <MotionSection key={item.title} delay={idx * 0.05}>
-                  <div className="neu-card h-full rounded-2xl p-6">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-gold shadow-md">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-5 font-heading text-lg font-bold text-navy">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {item.description}
-                    </p>
+          {/* 3-Column Hub with Central Circular Photo */}
+          <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+            {/* Left 2 Pillars */}
+            <div className="space-y-8 lg:col-span-4">
+              {whyChooseUs.slice(0, 2).map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <MotionSection key={item.title} delay={idx * 0.06}>
+                    <div className="flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-xs">
+                      <span className="neu-tile flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-teal">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="font-heading text-lg font-bold text-navy">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </MotionSection>
+                );
+              })}
+            </div>
+
+            {/* Central Circular Photo */}
+            <div className="lg:col-span-4 flex justify-center">
+              <MotionSection delay={0.1}>
+                <div className="relative mx-auto h-64 w-64 sm:h-80 sm:w-80">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -inset-3 rounded-full bg-gradient-to-br from-gold/30 via-teal/20 to-navy/20 blur-md"
+                  />
+                  <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-white shadow-[0_18px_42px_rgba(11,37,69,0.16)]">
+                    <Image
+                      src="/images/family-australia.jpg"
+                      alt="Smiling couple planning their Australian migration journey"
+                      fill
+                      sizes="(max-width: 640px) 256px, 320px"
+                      className="object-cover"
+                    />
                   </div>
-                </MotionSection>
-              );
-            })}
+                </div>
+              </MotionSection>
+            </div>
+
+            {/* Right 2 Pillars */}
+            <div className="space-y-8 lg:col-span-4">
+              {whyChooseUs.slice(2, 4).map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <MotionSection key={item.title} delay={idx * 0.06 + 0.12}>
+                    <div className="flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-xs">
+                      <span className="neu-tile flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-teal">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="font-heading text-lg font-bold text-navy">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </MotionSection>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Alternating Editorial Photo Showcase Blocks */}
+          <div className="mt-20 space-y-16 sm:mt-24 sm:space-y-20">
+            {/* Block 1: Student & Graduate Pathways (Text Left, Photo Right) */}
+            <MotionSection>
+              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                <div className="space-y-4 lg:col-span-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">
+                    Study &amp; Post-Study Pathways
+                  </p>
+                  <h3 className="font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+                    Student &amp; Graduate Visas
+                  </h3>
+                  <p className="text-base font-semibold text-slate-700">
+                    Study and Grow in Australia
+                  </p>
+                  <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+                    Whether you are preparing a Subclass 500 Student visa
+                    application or planning your next steps under the Temporary
+                    Graduate (Subclass 485) pathway, we explain current
+                    requirements, Genuine Student criteria, and document
+                    checklists in plain English.
+                  </p>
+                  <div className="pt-2">
+                    <Link
+                      href="/services#student-graduate"
+                      className={buttonVariants({ variant: "navy" })}
+                    >
+                      <span>Explore Student &amp; Graduate Visas</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6">
+                  <div className="relative mx-auto max-w-lg">
+                    <div
+                      aria-hidden="true"
+                      className="absolute -bottom-3 -right-3 h-full w-full rounded-3xl bg-teal/15 sm:-bottom-4 sm:-right-4"
+                    />
+                    <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg">
+                      <Image
+                        src="/images/student-study.jpg"
+                        alt="International student studying with a laptop in an Australian university library"
+                        width={800}
+                        height={540}
+                        className="h-auto w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </MotionSection>
+
+            {/* Block 2: Skilled, Employer & Family Migration (Photo Left, Text Right) */}
+            <MotionSection>
+              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                <div className="order-2 lg:order-1 lg:col-span-6">
+                  <div className="relative mx-auto max-w-lg">
+                    <div
+                      aria-hidden="true"
+                      className="absolute -bottom-3 -left-3 h-full w-full rounded-3xl bg-gold/25 sm:-bottom-4 sm:-left-4"
+                    />
+                    <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg">
+                      <Image
+                        src="/images/migration-consultation.jpg"
+                        alt="Couple reviewing migration documents and passports during a consultation"
+                        width={800}
+                        height={540}
+                        className="h-auto w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="order-1 space-y-4 lg:order-2 lg:col-span-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">
+                    Skilled, Employer &amp; Family
+                  </p>
+                  <h3 className="font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+                    Migration Services
+                  </h3>
+                  <p className="text-base font-semibold text-slate-700">
+                    Helping You Plan Your Pathway to Australia
+                  </p>
+                  <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+                    From points-tested skilled visas (189, 190, 491) and
+                    employer-sponsored pathways (482, 186, 494) to Partner and
+                    Family visas, Registered Migration Agent Sandip Patel
+                    (MARN 2619660) provides structured, honest guidance tailored
+                    to your background.
+                  </p>
+                  <div className="pt-2">
+                    <Link
+                      href="/services"
+                      className={buttonVariants({ variant: "default" })}
+                    >
+                      <span>View All Visa Pathways</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </MotionSection>
           </div>
         </div>
       </section>
