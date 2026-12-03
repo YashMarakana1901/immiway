@@ -4,9 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  MapPin,
-  Mail,
-  Phone,
   ChevronDown,
   Menu,
   X,
@@ -59,32 +56,6 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full">
-      {/* Top contact bar */}
-      <div className="bg-navy text-slate-100 text-xs sm:text-sm border-b border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2 sm:px-6 lg:px-8">
-          <div className="hidden md:flex items-center gap-2 text-slate-200">
-            <MapPin className="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
-            <span>{siteConfig.contact.address}</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 ml-auto w-full md:w-auto justify-between md:justify-end">
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-gold transition-colors"
-            >
-              <Mail className="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
-              <span>{siteConfig.contact.email}</span>
-            </a>
-            <a
-              href={siteConfig.contact.phoneLink}
-              className="inline-flex items-center gap-1.5 font-medium text-white hover:text-gold transition-colors"
-            >
-              <Phone className="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
-              <span>{siteConfig.contact.phone}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Floating glass navigation */}
       <div className="px-3 pt-2.5 sm:px-6 lg:px-8">
         <nav
@@ -297,31 +268,21 @@ export default function Header() {
             })}
           </div>
 
-          {/* Desktop CTA & Mobile menu toggle */}
-          <div className="flex items-center gap-3">
-            <Link
-              href="/contact#enquiry"
-              className={`hidden sm:inline-flex ${buttonVariants({ variant: "default" })}`}
-            >
-              <span>Book Consultation</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-navigation"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-navy hover:bg-slate-50 lg:hidden"
-            >
-              {mobileOpen ? (
-                <X className="h-6 w-6" aria-hidden="true" />
-              ) : (
-                <Menu className="h-6 w-6" aria-hidden="true" />
-              )}
-            </button>
-          </div>
+          {/* Mobile menu toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-navy hover:bg-slate-50 lg:hidden"
+          >
+            {mobileOpen ? (
+              <X className="h-6 w-6" aria-hidden="true" />
+            ) : (
+              <Menu className="h-6 w-6" aria-hidden="true" />
+            )}
+          </button>
         </div>
 
         {/* Mobile Menu Drawer */}

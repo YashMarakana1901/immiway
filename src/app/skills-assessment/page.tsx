@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const assessingBodies = [
   {
     name: "VETASSESS",
-    scope: "General professional, managerial, and trade occupations (via designated streams).",
+    scope: "General professional and managerial occupations (via designated streams).",
   },
   {
     name: "ACS (Australian Computer Society)",
@@ -24,10 +24,6 @@ const assessingBodies = [
   {
     name: "Engineers Australia",
     scope: "Engineering professionals, technologists, and engineering associates.",
-  },
-  {
-    name: "TRA (Trades Recognition Australia)",
-    scope: "Trade occupations under Job Ready Program, OSAP, and Migration Skills Assessment.",
   },
   {
     name: "CPA Australia / CA ANZ / IPA",
@@ -114,7 +110,7 @@ export default function SkillsAssessmentPage() {
                 <ul className="mt-4 space-y-3 text-sm text-slate-600">
                   {[
                     "Valid passport and identity documents",
-                    "Degree, diploma, or trade certificates and full academic transcripts",
+                    "Degree or diploma certificates and full academic transcripts",
                     "Detailed employer reference letters on company letterhead",
                     "Payslips, tax records, or bank statements showing paid employment",
                     "Updated CV / resume and English test results (where required)",

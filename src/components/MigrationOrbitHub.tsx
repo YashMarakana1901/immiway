@@ -15,7 +15,7 @@ const orbitNodes = [
     sub: "189 · 190 · 491",
     href: "/services#skilled",
     icon: Compass,
-    position: "top-2 left-1 sm:top-3 sm:left-3",
+    position: "top-3 left-3",
     delay: 0,
   },
   {
@@ -23,7 +23,7 @@ const orbitNodes = [
     sub: "482 · 186 · 494",
     href: "/services#employer-sponsored",
     icon: Building2,
-    position: "top-2 right-1 sm:top-3 sm:right-3",
+    position: "top-3 right-3",
     delay: 0.4,
   },
   {
@@ -31,7 +31,7 @@ const orbitNodes = [
     sub: "500 · 485",
     href: "/services#student-graduate",
     icon: GraduationCap,
-    position: "bottom-2 left-1 sm:bottom-3 sm:left-3",
+    position: "bottom-3 left-3",
     delay: 0.8,
   },
   {
@@ -39,7 +39,7 @@ const orbitNodes = [
     sub: "Occupation Review",
     href: "/skills-assessment",
     icon: ClipboardCheck,
-    position: "bottom-2 right-1 sm:bottom-3 sm:right-3",
+    position: "bottom-3 right-3",
     delay: 1.2,
   },
 ];
@@ -59,8 +59,93 @@ export default function MigrationOrbitHub() {
         }}
       />
 
-      {/* Orbital Canvas */}
-      <div className="relative flex h-[330px] w-full items-center justify-center sm:h-[380px]">
+      {/* Mobile Layout (< 640px): Clean stacked medallion + 2x2 grid (zero overlap) */}
+      <div className="relative z-10 flex w-full flex-col items-center gap-4 py-2 sm:hidden">
+        <div className="relative flex h-32 w-32 items-center justify-center">
+          <motion.svg
+            viewBox="0 0 160 160"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            aria-hidden="true"
+            animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+            transition={
+              prefersReducedMotion
+                ? undefined
+                : { duration: 36, repeat: Infinity, ease: "linear" }
+            }
+          >
+            <circle
+              cx="80"
+              cy="80"
+              r="72"
+              fill="none"
+              stroke="rgba(242, 169, 59, 0.5)"
+              strokeWidth="1.5"
+              strokeDasharray="6 6"
+            />
+            <circle cx="80" cy="8" r="3.5" fill="#F2A93B" />
+          </motion.svg>
+
+          <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full border border-white/35 bg-gradient-to-br from-teal via-navy to-navy-light p-2 text-center shadow-lg ring-2 ring-gold/30">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 17C7.5 17 8.5 9 13 9H19"
+                stroke="#FFFFFF"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M15.5 5.5L19.5 9L15.5 12.5"
+                stroke="#F2A93B"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="4" cy="17" r="1.75" fill="#F2A93B" />
+            </svg>
+            <span className="mt-0.5 font-heading text-[11px] font-bold text-white">
+              Immi Way
+            </span>
+            <span className="text-[9px] font-semibold text-gold">
+              MARN 2619660
+            </span>
+          </div>
+        </div>
+
+        <div className="grid w-full grid-cols-2 gap-2.5">
+          {orbitNodes.map((node) => {
+            const Icon = node.icon;
+            return (
+              <Link
+                key={node.label}
+                href={node.href}
+                className="flex items-center gap-2 rounded-2xl border border-white/35 bg-white/95 p-2.5 shadow-md"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-navy text-gold">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 leading-tight">
+                  <span className="block truncate font-heading text-[11px] font-bold text-navy">
+                    {node.label}
+                  </span>
+                  <span className="block truncate text-[10px] font-semibold text-teal">
+                    {node.sub}
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Tablet & Desktop Orbital Canvas (640px+) */}
+      <div className="relative hidden h-[380px] w-full items-center justify-center sm:flex">
         {/* Static diagonal connector beams */}
         <svg
           viewBox="0 0 400 320"
@@ -90,7 +175,7 @@ export default function MigrationOrbitHub() {
         {/* Outer rotating dashed ring with orbiting gold dot */}
         <motion.svg
           viewBox="0 0 280 280"
-          className="pointer-events-none absolute h-56 w-56 sm:h-68 sm:w-68"
+          className="pointer-events-none absolute h-68 w-68"
           aria-hidden="true"
           animate={prefersReducedMotion ? undefined : { rotate: 360 }}
           transition={
@@ -115,7 +200,7 @@ export default function MigrationOrbitHub() {
         {/* Inner counter-rotating ring */}
         <motion.svg
           viewBox="0 0 220 220"
-          className="pointer-events-none absolute h-44 w-44 sm:h-52 sm:w-52"
+          className="pointer-events-none absolute h-52 w-52"
           aria-hidden="true"
           animate={prefersReducedMotion ? undefined : { rotate: -360 }}
           transition={
@@ -146,7 +231,7 @@ export default function MigrationOrbitHub() {
               ? undefined
               : { duration: 4.5, repeat: Infinity, ease: "easeInOut" }
           }
-          className="relative z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full border border-white/35 bg-gradient-to-br from-teal via-navy to-navy-light p-3 text-center shadow-[0_14px_40px_rgba(11,37,69,0.6)] ring-4 ring-gold/25 sm:h-34 sm:w-34"
+          className="relative z-10 flex h-34 w-34 flex-col items-center justify-center rounded-full border border-white/35 bg-gradient-to-br from-teal via-navy to-navy-light p-3 text-center shadow-[0_14px_40px_rgba(11,37,69,0.6)] ring-4 ring-gold/25"
         >
           <svg
             width="36"
@@ -171,7 +256,7 @@ export default function MigrationOrbitHub() {
             />
             <circle cx="4" cy="17" r="1.75" fill="#F2A93B" />
           </svg>
-          <span className="mt-1 font-heading text-xs font-bold tracking-wide text-white sm:text-sm">
+          <span className="mt-1 font-heading text-sm font-bold tracking-wide text-white">
             Immi Way
           </span>
           <span className="text-[10px] font-semibold text-gold">
@@ -202,13 +287,13 @@ export default function MigrationOrbitHub() {
             >
               <Link
                 href={node.href}
-                className="group flex items-center gap-2 rounded-2xl border border-white/40 bg-white/95 px-2.5 py-2 shadow-[0_10px_24px_rgba(11,37,69,0.22)] backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:shadow-[0_12px_28px_rgba(242,169,59,0.28)] sm:gap-2.5 sm:px-3.5 sm:py-2.5"
+                className="group flex items-center gap-2.5 rounded-2xl border border-white/40 bg-white/95 px-3.5 py-2.5 shadow-[0_10px_24px_rgba(11,37,69,0.22)] backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:shadow-[0_12px_28px_rgba(242,169,59,0.28)]"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-navy text-gold transition-colors group-hover:bg-teal group-hover:text-white sm:h-9 sm:w-9">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy text-gold transition-colors group-hover:bg-teal group-hover:text-white">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 leading-tight">
-                  <span className="block font-heading text-[11px] font-bold text-navy sm:text-xs">
+                  <span className="block font-heading text-xs font-bold text-navy">
                     {node.label}
                   </span>
                   <span className="block text-[10px] font-semibold text-teal">

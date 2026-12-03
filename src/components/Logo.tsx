@@ -26,7 +26,7 @@ export default function Logo({ variant = "dark", className = "" }: LogoProps) {
           width={260}
           height={96}
           priority
-          className="h-12 w-auto object-contain sm:h-14 lg:h-16"
+          className="h-10 w-auto object-contain sm:h-14 lg:h-16"
         />
       </span>
     </Link>

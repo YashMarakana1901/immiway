@@ -38,7 +38,7 @@ export const visaCategories: VisaCategoryMeta[] = [
     id: "skilled",
     title: "Skilled Migration",
     description:
-      "Points-tested and regional skilled pathways for qualified professionals and tradespeople.",
+      "Points-tested and regional skilled pathways for qualified professionals.",
   },
   {
     id: "employer-sponsored",
@@ -84,7 +84,7 @@ export const visaServices: VisaService[] = [
     overview:
       "The Skilled Independent visa (Subclass 189, Points-tested stream) is a permanent residence visa for skilled workers who are not sponsored by an employer, a state or territory government, or an eligible family member. Applicants must submit an Expression of Interest (EOI) through SkillSelect and receive an invitation before lodging a visa application.",
     whoItMaySuit: [
-      "Skilled professionals and tradespeople whose occupation is on the relevant skilled occupation list.",
+      "Skilled professionals whose occupation is on the relevant skilled occupation list.",
       "Applicants who can meet the points-tested threshold and English language requirements without state or employer sponsorship.",
       "Eligible New Zealand stream or Hong Kong / BNO stream applicants where applicable under current legislation (stream availability TO BE CONFIRMED).",
     ],

@@ -194,7 +194,7 @@ export default function InteractiveVisaShowcase() {
       <div
         role="tablist"
         aria-label="Visa service categories"
-        className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-3"
+        className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-2 sm:gap-3"
       >
         {tabs.map((tab) => {
           const isActive = tab.id === activeTabId;
@@ -206,7 +206,7 @@ export default function InteractiveVisaShowcase() {
               type="button"
               aria-selected={isActive}
               onClick={() => setActiveTabId(tab.id)}
-              className={`relative inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs sm:text-sm font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal ${
+              className={`relative inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-3.5 py-2 sm:px-5 sm:py-3 text-xs sm:text-sm font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal ${
                 isActive
                   ? "text-white shadow-md"
                   : "border border-slate-200 bg-white text-navy shadow-xs hover:border-teal/40 hover:text-teal"

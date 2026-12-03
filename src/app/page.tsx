@@ -147,12 +147,12 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Hero with Aurora Background */}
-      <AuroraBackground className="pb-12 sm:pb-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
-          <div className="lg:col-span-7 space-y-6">
+      <AuroraBackground className="pb-10 sm:pb-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-10 sm:gap-12 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
             <Badge
               variant="glass"
-              className="rounded-3xl px-4 py-1.5 text-xs sm:text-sm"
+              className="rounded-3xl px-3.5 py-1.5 text-xs sm:px-4 sm:text-sm"
             >
               <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
@@ -160,7 +160,7 @@ export default function HomePage() {
               </span>
             </Badge>
 
-            <h1 className="font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
+            <h1 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
               Your Way to Australia, Made Clear
             </h1>
 
@@ -203,8 +203,8 @@ export default function HomePage() {
       </AuroraBackground>
 
       {/* 2. Quick links */}
-      <section className="relative z-10 -mt-10 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="relative z-10 -mt-6 sm:-mt-10 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {quickLinks.map((item) => {
             const Icon = item.icon;
             return (
@@ -247,10 +247,10 @@ export default function HomePage() {
       </section>
 
       {/* 3. About preview, introducing Sandip Patel */}
-      <section className="py-16 sm:py-24">
+      <section className="py-12 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionSection>
-            <div className="neu-card grid grid-cols-1 items-center gap-10 rounded-3xl p-6 sm:p-10 lg:grid-cols-12 lg:gap-12">
+            <div className="neu-card grid grid-cols-1 items-center gap-6 rounded-3xl p-5 sm:gap-10 sm:p-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
                 <div className="relative mx-auto max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-md">
                   <Image
@@ -372,9 +372,9 @@ export default function HomePage() {
           </MotionSection>
 
           {/* 3-Column Hub with Central Circular Photo */}
-          <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="mt-10 grid grid-cols-1 items-center gap-6 sm:mt-14 sm:gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Left 2 Pillars */}
-            <div className="space-y-8 lg:col-span-4">
+            <div className="space-y-4 sm:space-y-8 lg:col-span-4">
               {whyChooseUs.slice(0, 2).map((item, idx) => {
                 const Icon = item.icon;
                 return (
@@ -400,7 +400,7 @@ export default function HomePage() {
             {/* Central Circular Photo */}
             <div className="lg:col-span-4 flex justify-center">
               <MotionSection delay={0.1}>
-                <div className="relative mx-auto h-64 w-64 sm:h-80 sm:w-80">
+                <div className="relative mx-auto h-56 w-56 sm:h-80 sm:w-80">
                   <div
                     aria-hidden="true"
                     className="absolute -inset-3 rounded-full bg-gradient-to-br from-gold/30 via-teal/20 to-navy/20 blur-md"
@@ -419,7 +419,7 @@ export default function HomePage() {
             </div>
 
             {/* Right 2 Pillars */}
-            <div className="space-y-8 lg:col-span-4">
+            <div className="space-y-4 sm:space-y-8 lg:col-span-4">
               {whyChooseUs.slice(2, 4).map((item, idx) => {
                 const Icon = item.icon;
                 return (

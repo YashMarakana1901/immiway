@@ -98,15 +98,15 @@ export default function JourneyRoadmap({ steps }: JourneyRoadmapProps) {
       </div>
 
       {/* Mobile & Tablet Vertical Connected Timeline */}
-      <div className="relative mt-10 space-y-5 pl-6 lg:hidden">
+      <div className="relative mt-8 space-y-4 pl-7 lg:hidden">
         <div
-          className="absolute top-3 bottom-3 left-3 w-0.5 bg-gradient-to-b from-gold via-teal to-gold/40"
+          className="absolute top-4 bottom-4 left-2.5 w-0.5 bg-gradient-to-b from-gold via-teal to-gold/40"
           aria-hidden="true"
         />
         {steps.map((item) => (
           <div key={item.step} className="relative">
             <span
-              className="absolute -left-[1.15rem] top-5 h-3.5 w-3.5 rounded-full bg-gold ring-4 ring-navy"
+              className="absolute -left-[1.45rem] top-5 h-3.5 w-3.5 rounded-full bg-gold ring-4 ring-navy"
               aria-hidden="true"
             />
             <div className="glass-dark rounded-2xl p-5">
