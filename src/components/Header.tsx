@@ -62,37 +62,37 @@ export default function Header() {
           aria-label="Primary navigation"
           className="glass-nav mx-auto max-w-7xl rounded-2xl"
         >
-          <div className="flex items-center justify-between px-4 py-2 sm:px-5">
-          <Logo variant="dark" />
+          <div className="flex items-center justify-between gap-4 px-3.5 py-2 sm:px-5">
+            <Logo variant="dark" />
 
-          {/* Desktop links */}
-          <div className="hidden lg:flex items-center gap-1">
-            {siteConfig.navLinks.map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href);
+            {/* Desktop links inside a subtle pill dock */}
+            <div className="hidden lg:flex items-center gap-1 rounded-xl bg-slate-100/75 p-1 border border-slate-200/60">
+              {siteConfig.navLinks.map((link) => {
+                const isActive =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(link.href);
 
-              if ("hasMegaMenu" in link && link.hasMegaMenu) {
-                return (
-                  <div
-                    key={link.href}
-                    ref={megaMenuRef}
-                    className="relative"
-                    onMouseEnter={() => setMegaOpen(true)}
-                    onMouseLeave={() => setMegaOpen(false)}
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={megaOpen}
-                      aria-haspopup="true"
-                      onClick={() => setMegaOpen((prev) => !prev)}
-                      className={`inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
-                        isActive
-                          ? "text-teal bg-teal/5"
-                          : "text-ink hover:text-teal hover:bg-slate-50"
-                      }`}
+                if ("hasMegaMenu" in link && link.hasMegaMenu) {
+                  return (
+                    <div
+                      key={link.href}
+                      ref={megaMenuRef}
+                      className="relative"
+                      onMouseEnter={() => setMegaOpen(true)}
+                      onMouseLeave={() => setMegaOpen(false)}
                     >
+                      <button
+                        type="button"
+                        aria-expanded={megaOpen}
+                        aria-haspopup="true"
+                        onClick={() => setMegaOpen((prev) => !prev)}
+                        className={`inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-semibold transition-all ${
+                          isActive || megaOpen
+                            ? "bg-white text-teal shadow-xs"
+                            : "text-ink hover:text-teal hover:bg-white/70"
+                        }`}
+                      >
                       <span>{link.label}</span>
                       <ChevronDown
                         className={`h-4 w-4 transition-transform duration-200 ${
@@ -256,10 +256,10 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+                  className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-all ${
                     isActive
-                      ? "text-teal bg-teal/5"
-                      : "text-ink hover:text-teal hover:bg-slate-50"
+                      ? "bg-white text-teal shadow-xs"
+                      : "text-ink hover:text-teal hover:bg-white/70"
                   }`}
                 >
                   {link.label}
@@ -268,21 +268,31 @@ export default function Header() {
             })}
           </div>
 
-          {/* Mobile menu toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-navy hover:bg-slate-50 lg:hidden"
-          >
-            {mobileOpen ? (
-              <X className="h-6 w-6" aria-hidden="true" />
-            ) : (
-              <Menu className="h-6 w-6" aria-hidden="true" />
-            )}
-          </button>
+          {/* Right action button & Mobile menu toggle */}
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/contact#enquiry"
+              className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-navy to-teal px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:shadow-md hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+            >
+              <span>Enquire Now</span>
+              <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white/80 p-2 text-navy hover:bg-white lg:hidden"
+            >
+              {mobileOpen ? (
+                <X className="h-6 w-6" aria-hidden="true" />
+              ) : (
+                <Menu className="h-6 w-6" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu Drawer */}
