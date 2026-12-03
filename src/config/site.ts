@@ -113,6 +113,10 @@ export const siteConfig = {
           href: "/services/temporary-graduate-485",
         },
         {
+          label: "Trade Courses",
+          href: "/trade-courses",
+        },
+        {
           label: "Skills Assessment",
           href: "/skills-assessment",
         },
@@ -172,6 +176,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "About Sandip Patel", href: "/about" },
     { label: "All Visa Services", href: "/services" },
+    { label: "Trade Courses", href: "/trade-courses" },
     { label: "Skills Assessment", href: "/skills-assessment" },
     { label: "Contact & Enquiry", href: "/contact" },
   ],
