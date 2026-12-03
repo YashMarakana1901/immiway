@@ -496,7 +496,7 @@ export const visaServices: VisaService[] = [
       "Meet English language, health insurance, Australian Federal Police (AFP) check, health, and character requirements.",
     ],
     process: [
-      "Confirm course completion date and stream eligibility (Post-Vocational Education Work or Post-Higher Education Work).",
+      "Confirm course completion date and eligible Subclass 485 stream.",
       "Complete English testing and apply for an AFP National Police Check.",
       "Lodge the Subclass 485 application within the strict post-completion timeframe.",
     ],

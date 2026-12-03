@@ -57,7 +57,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 w-full">
       {/* Floating glass navigation */}
-      <div className="px-3 pt-2.5 sm:px-6 lg:px-8">
+      <div className="px-3 py-2.5 sm:px-6 lg:px-8">
         <nav
           aria-label="Primary navigation"
           className="glass-nav mx-auto max-w-7xl rounded-2xl"
